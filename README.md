@@ -14,6 +14,8 @@ A single-file scikit-learn pipeline that predicts whether a telecom customer wil
 
 Five-fold cross-validation repeated 10 times agrees, with a mean ROC-AUC of 0.46.
 
+Training also reaches its limit of 2,000 iterations before the model settles, so scikit-learn prints a convergence warning.
+
 ## Run it
 
 The script needs pandas 2. It stops with an error on pandas 3, which stores text columns differently.

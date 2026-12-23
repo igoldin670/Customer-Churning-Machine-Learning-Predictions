@@ -4,8 +4,8 @@ churn_model.py
 Single-file churn modeling script for the provided telecom dataset.
 
 Usage:
-  python churn_model.py --train              # trains, evaluates, and writes churn_model.joblib
-  python churn_model.py --predict PATH.csv   # predicts churn for new rows; prints CSV to stdout
+  python main.py --train              # trains, evaluates, and writes churn_model.joblib
+  python main.py --predict PATH.csv   # predicts churn for new rows; prints CSV to stdout
 
 The script is self-contained: it includes the sample dataset below.
 You can also ignore the embedded data and pass your own CSV with the same columns.
@@ -264,14 +264,14 @@ def main():
     parser = argparse.ArgumentParser(
         description="Churn model trainer and predictor",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog=textwrap.dedent(\"\"\"
+        epilog=textwrap.dedent("""
         Examples:
           # Train on embedded data and write model to churn_model.joblib
-          python churn_model.py --train
+          python main.py --train
 
           # Predict on a new CSV file with the same columns (Churn optional)
-          python churn_model.py --predict my_new_data.csv > predictions.csv
-        \"\"\"),
+          python main.py --predict my_new_data.csv > predictions.csv
+        """),
     )
     parser.add_argument("--train", action="store_true", help="Train and evaluate on the embedded dataset")
     parser.add_argument("--predict", metavar="PATH", help="Predict churn for new rows in PATH CSV")
